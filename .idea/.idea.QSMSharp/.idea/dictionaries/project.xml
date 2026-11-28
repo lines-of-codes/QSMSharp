@@ -2,6 +2,7 @@
   <dictionary name="project">
     <words>
       <w>NOSONAR</w>
+      <w>QSMSharp</w>
       <w>appsettings</w>
       <w>folia</w>
       <w>modrinth</w>

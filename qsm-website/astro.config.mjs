@@ -83,6 +83,7 @@ export default defineConfig({
                             items: [
                                 { slug: "qsmweb/guides/linux-build" },
                                 { slug: "qsmweb/guides/podman" },
+                                { slug: "qsmweb/guides/docker" },
                             ],
                         },
                     ],

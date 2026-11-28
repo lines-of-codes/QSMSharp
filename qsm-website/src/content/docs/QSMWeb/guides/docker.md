@@ -1,0 +1,33 @@
+---
+title: Docker
+description: Setting up QSM.Web inside a container with Docker
+---
+
+This guide will help you set up QSM.Web within Docker. Please note
+that all servers will run inside the container, so this method does not solve
+the lack of separation of concerns issue.
+
+## Prerequisites
+
+1. Docker
+2. Docker Compose
+3. Git
+
+## Steps
+
+First, Clone the Git repository and go into the directory by running:
+
+```bash
+git clone https://github.com/lines-of-codes/QSMSharp.git
+cd QSMSharp
+```
+
+Now, Simply run the following to build and run QSM.Web:
+
+```bash
+docker compose up --build -d
+```
+
+The server will be started on http://localhost:8080 (and binds to all interfaces), feel
+free to [adjust the port mapping](https://docs.docker.com/reference/compose-file/services/#ports)
+within the `compose.yaml` file.

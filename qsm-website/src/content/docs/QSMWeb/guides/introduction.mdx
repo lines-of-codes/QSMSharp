@@ -3,26 +3,47 @@ title: Introduction
 description: Introduction to the QSM Web software.
 ---
 
-import { Steps } from '@astrojs/starlight/components';
+QSM.Web is a management console designed for self-hosted servers. Currently, 
+QSM.Web does not have any published version, so you'll have to build the 
+application manually.
 
-QSM.Web is a management console designed for self-hosted servers. Currently, QSM.Web does not have any published version, so you'll have to build the application manually.
+## Prerequisite Knowledge
+
+QSM.Web is an in-development unreleased software. These requirements will 
+lessen in the future, but for now, you'll need to know
+
+- Using the CLI, including but not limited to:
+  - Working with the file system
+  - Understanding file permissions
+  - Editing text files through the CLI (especially for servers)
+- For applicable Linux systems, Managing systemd services with `systemctl`.
+- Preferably, How to use Git. But there will be pointers to help you along the
+way.
 
 ## Build Steps
 
-There are two guides available, depending on your platform:
+There are three guides available at the moment, depending on your platform and 
+software of choice:
 
 - [Linux Build](/QSMSharp/qsmweb/guides/linux-build)
-- [Podman/Docker](/QSMSharp/qsmweb/guides/podman)
-
-Guides for other platforms do not exist yet, contributions are appreciated.
+- [Podman Quadlets](/QSMSharp/qsmweb/guides/podman)
+- [Docker](/QSMSharp/qsmweb/guides/docker)
 
 ## Setting Up
 
-Upon first entering http://localhost:5222, You will be prompted to create an account (This page will only appear once when there are no account registered on the server).
+Upon first entering the web console, You will be prompted to create an account. 
+This page will only appear once when there are no accounts registered on the 
+server.
 
-Next, Install Java. You'll have to do it manually, and after that, register your Java installation by going into QSM Settings &rarr; Java, then enter the folder which your Java install is located. (Said folder will contain directories like `bin`, `include`, and `lib`)
+Next, Install Java. You'll have to do it manually, and after that, register 
+your Java installation by going into QSM Settings &rarr; Java, then enter the 
+folder which your Java install is located. (Said folder will contain 
+directories like `bin`, `include`, and `lib`)
 
-For convenience, You can make the newly added Java install the default by clicking the "Make Default" button.
+For convenience, You can make the newly added Java install the default by 
+clicking the "Make Default" button.
+
+Then, You can directly 
 
 ## Technical Details
 

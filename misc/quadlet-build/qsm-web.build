@@ -1,0 +1,5 @@
+[Build]
+ImageTag=localhost/qsm-web
+File=./Dockerfile
+SetWorkingDirectory=# Replace this
+Target=final

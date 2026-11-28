@@ -1,64 +1,120 @@
 ---
-title: Podman/Docker
-description: Setting up QSM.Web within containers
+title: Podman Quadlets
+description: Setting up QSM.Web inside a container with Podman Quadlets
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
 
-This guide will help you set up QSM.Web within Podman or Docker. Please note
-that all servers will run inside the container, so this method does not solve
-the lack of separation of concerns issue.
+This guide will help you set up QSM.Web within Podman using Podman Quadlets. If 
+you prefer Docker Compose, Refer to the [Docker guide](docker.md) and adjust 
+commands accordingly. Please note that all servers will run inside the 
+container, so this method does not solve the lack of separation of concerns 
+issue.
+
+Since Podman does not have a daemon unlike Docker, Podman Quadlet integrates 
+with systemd and allows Podman containers to start directly on startup.
 
 ## Prerequisites
 
-1. Podman or Docker
-2. Podman Compose or Docker Compose
-3. Git
+1. Podman
+2. Git
+
+## Short Version
+
+For CLI/script masters who do not wish to read through the explanation:
+
+```bash
+cd ~
+git clone https://github.com/lines-of-codes/QSMSharp.git
+cd QSMSharp
+sudo cp -r ./misc/quadlet-build/* /etc/containers/systemd/
+cd /etc/containers/systemd
+sudo sed -i -e "s|# Replace this|$HOME/QSMSharp|" qsm-web.build
+sudo mkdir /var/lib/qsm-web
+sudo systemctl daemon-reload
+sudo systemctl start qsm-web
+```
+
+You can, of course, replace the source location to a proper location instead 
+of dumping it in your home folder.
+
+:::danger
+If you do not understand what the commands you see are, do not blindly follow 
+this section and read below.
+:::
 
 ## Steps
 
-First, Clone the Git repository and go into the directory by running:
+<Steps>
+1. Choose a location to place QSMSharp's source, it can simply be your home
+folder (`cd ~`), or somewhere like `/usr/local/lib`, then `cd` into it.
 
-```bash
-git clone https://github.com/lines-of-codes/QSMSharp.git
-cd QSMSharp
+2. Clone the Git repository and go into the directory
+by running:
+
+    ```bash
+    git clone https://github.com/lines-of-codes/QSMSharp.git
+    cd QSMSharp
+    ```
+
+3. In the cloned repository, The folder `misc/quadlet-build` contains Podman
+Quadlet files, Which you can simply copy as such:
+
+    ```shell
+    sudo cp -r ./misc/quadlet-build/* /etc/containers/systemd/
+    ```
+
+4. Now, Edit the file `/etc/containers/systemd/qsm-web.build` and edit the
+following line:
+
+    ```ini
+    SetWorkingDirectory=# Replace this
+    ```
+
+    Replacing the comment `# Replace this` with the location of QSMSharp. For
+    example:
+
+    ```ini
+    SetWorkingDirectory=/home/example/QSMSharp
+    ```
+
+5. Create the data storage location for QSM.Web:
+
+    ```shell
+    sudo mkdir /var/lib/qsm-web
+    ```
+
+    It can also be other locations, See [Change data location](#data-location)
+
+6. Run `systemd daemon-reload` and run `systemctl start qsm-web`. It will
+take a bit long as this will build the container.
+</Steps>
+
+Note that QSM Web will now be enabled to run on startup by default. If you 
+wish to change that, or change the installation target (by default installs to 
+`default.target`), edit `/etc/containers/systemd/qsm-web.container` and run
+`systemctl daemon-reload`.
+
+## Short Maintenance Guide
+
+You'll have to run  `systemctl daemon-reload` every time you edit the files 
+inside `/etc/containers/systemd/`.
+
+To update QSM.Web, Simply run `git pull` within the project's directory and 
+run `systemctl restart qsm-web`.
+
+Or you may want to go to a specific commit, you can do that by running 
+`git checkout <commit>` instead. (For example, `git checkout 4eeca32`)
+
+## Data Location
+
+You can edit the `/etc/containers/systemd/qsm-web.container` file to change the 
+default server location storage. For example, If you wish to use 
+`/mnt/storage/qsm-web` instead, change it as follows:
+
+```diff
+-Volume=/var/lib/qsm-web:/var/lib/qsm-web
++Volume=/mnt/storage/qsm-web:/var/lib/qsm-web
 ```
 
-QSM.Web uses Docker Hardened Images (DHI) by default, so you'll need to log into DHI
-first with your Docker account credentials and pull images used by QSM by running
-
-<Tabs syncKey="program">
-    <TabItem label="Podman">
-        ```bash
-        podman login dhi.io
-        podman pull dhi.io/dotnet:10-sdk-alpine
-        podman pull dhi.io/aspnetcore:10-alpine
-        ```
-    </TabItem>
-    <TabItem label="Docker">
-        ```bash
-        docker login dhi.io
-        docker pull dhi.io/dotnet:10-sdk-alpine
-        docker pull dhi.io/aspnetcore:10-alpine
-        ```
-    </TabItem>
-</Tabs>
-
-Now, Simply run the following to build and run QSM.Web:
-
-<Tabs syncKey="program">
-    <TabItem label="Podman">
-        ```bash
-        podman compose up --build -d
-        ```
-    </TabItem>
-    <TabItem label="Docker">
-        ```bash
-        docker compose up --build -d
-        ```
-    </TabItem>
-</Tabs>
-
-The server will be started on http://localhost:8080 (and binds to all interfaces), feel
-free to [adjust the port mapping](https://docs.docker.com/reference/compose-file/services/#ports)
-within the `compose.yaml` file.
+Remember to run `systemctl daemon-reload` and then restart the service.

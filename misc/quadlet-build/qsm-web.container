@@ -1,0 +1,7 @@
+[Container]
+Image=qsm-web.build
+PublishPort=8080:8080
+Volume=/var/lib/qsm-web:/var/lib/qsm-web
+
+[Install]
+WantedBy=default.target
