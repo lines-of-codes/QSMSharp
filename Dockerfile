@@ -7,5 +7,6 @@ RUN --mount=type=cache,id=nuget,target=/root/.nuget/packages \
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS final
 WORKDIR /app
+USER app
 COPY --from=build /app .
 ENTRYPOINT ["dotnet", "QSM.Web.dll"]
