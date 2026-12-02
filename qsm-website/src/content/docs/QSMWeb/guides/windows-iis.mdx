@@ -1,0 +1,96 @@
+---
+title: Microsoft IIS
+description: Running QSM.Web with IIS, Microsoft's web server.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+IIS is Microsoft's web server and running QSM.Web on it will allow it to integrate nicely with the OS.
+
+This guide is based on the assumption that you know about some intermediate Windows administration tasks. This guide *won't* cover how to secure your IIS setup and setting up HTTPS.
+
+:::Info
+Linux is, admittedly, a first-class citizen. While it has been tested and supported, This method isn't as thoroughly tested due to the developer mainly using Linux.
+:::
+
+## Installing IIS
+
+IIS is available on Windows Server and officially on Windows Pro, Enterprise, and Education according to [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/internet-information-services-iis). If you use Windows Home, similar unsupported editions, or you do not wish to install an entirely new OS component, for *testing* purposes only, you can use [IIS Express](https://learn.microsoft.com/en-us/iis/extensions/introduction-to-iis-express/iis-express-overview).
+
+On Windows Server's Server Manager, You can install IIS through the Dashboard. Click "Add roles and features", going through the pages and select "Web Server (IIS)."
+
+On regular client version Windows, IIS is available as an [optional feature](https://learn.microsoft.com/en-us/windows/client-management/client-tools/add-remove-hide-features?tabs=gpo&pivots=windows-11). Right click on the **Start** menu, and select **Run**. Type `ms-settings:optionalfeatures`, then press OK.
+
+This guide will use the IIS Manager, install it as well. A reboot may be required after installing the components.
+
+### Install the .NET hosting bundle
+
+Official Microsoft guide: [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-11.0) and [Hosting Bundle](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0)
+
+*After* (and only after) you installed IIS, Download and run the [.NET Hosting Bundle installer](https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer). This will install the ASP.NET Core runtime and IIS module, so this is required even if you previously installed the .NET SDK. You can check that the .NET runtime is correctly installed by running `dotnet --list-runtimes`, and it should list out `Microsoft.AspNetCore.App` and `Microsoft.NETCore.App`.
+
+You likely will be required to restart IIS after installing the Hosting Bundle, You can do so by running the following commands:
+
+```ps
+net stop was /y
+net start w3svc
+```
+
+## Setting up QSM.Web
+
+Publish QSM.Web:
+
+```ps
+dotnet publish -c Release --os win -a x64
+```
+
+This can be done on any machine, including Linux. You can then send the published files into the server machine (if it isn't this machine).
+
+For this guide, We will use `C:\inetpub\qsmweb` as the location for all things QSM.Web. You can use any other location you prefer, but remember to adjust paths accordingly.
+
+Directly copy the published files into said path (meaning `QSM.Web.exe` should be directly in the folder at `C:\inetpub\qsmweb\QSM.Web.exe`)
+
+Edit `appsettings.jsonc` and add/modify the following properties:
+
+```jsonc
+{
+    "QSM": {
+        // ...
+        "DataFolder": "C:\\inetpub\\qsmweb\\Data"
+    },
+    "ConnectionStrings": {
+        "DefaultConnection": "DataSource=C:\\inetpub\\qsmweb\\app.db;Cache=Shared"
+    }
+}
+```
+
+Set the `DataFolder` to the default location QSM will cache downloads, and store servers and logs to. Create the destination folder, which in this case is the `Data` folder.
+
+The `DefaultConnection` string points to the SQLite database file. You can place them anywhere, including inside the data folder.
+
+### Add the IIS site
+
+Open up **Internet Information Service (IIS) Manager**, on the left **Connections** pane, right click your server (should be just below the "Start Page", assuming you only have one server), and click **Add Website...**
+
+You can set the site name to anything, but it can simply be "QSM.Web". Take note of the **Application pool** which by default should be the same as the site name, if you do know what you're doing, you can choose another pool if you wish. For **Physical path**, pick the directory QSM is installed to, which for this guide is `C:\inetpub\qsmweb`. For the Binding, simply pick a port and/or hostname you want. Uncheck **Start Website immediately**.
+
+After that, to allow QSM.Web to access its own files:
+
+<Steps>
+1. Right click the `qsmweb` (or your other target folder) and select **Properties**
+2. Select the **Security** tab
+3. Click the **Edit** button then **Add**
+4. Click **Locations** and make sure to select your computer
+5. Enter **IIS AppPool\QSM.Web** (replace **QSM.Web** with the name of your Application pool) in the **Enter the object names to select** text box
+6. Click **Check Names** and click **OK**.
+</Steps>
+
+Then, Select **QSM.Web** and check the checkbox in the **Allow** column and **Full control** row. Click **OK**, then **OK** to close the Properties window.
+
+If you've followed this guide so far, this should be all you have to do since everything is placed within the `qsmweb` folder. If you've chosen other data folders and/or place your database file elsewhere, Repeat the process above to the data folder and/or the database file.
+
+Finally, In IIS Manager on the left **Connections** panel, expand your server, expand **Sites**, right click on QSM.Web's site, select **Manage Website**, and click on **Start**.
+
+![IIS Site right click menu](@assets/QSMWeb/IIS_StartSite.png)
+
+QSM.Web should now be accessible via the port/hostname you've chosen earlier.

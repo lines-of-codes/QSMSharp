@@ -46,8 +46,7 @@ this section and read below.
 ## Steps
 
 <Steps>
-1. Choose a location to place QSMSharp's source, it can simply be your home
-folder (`cd ~`), or somewhere like `/usr/local/lib`, then `cd` into it.
+1. Choose a location to place QSMSharp's source. It can be anywhere, but you can simply choose your home directory (`cd ~`)
 
 2. Clone the Git repository and go into the directory
 by running:
@@ -95,6 +94,9 @@ wish to change that, or change the installation target (by default installs to
 `default.target`), edit `/etc/containers/systemd/qsm-web.container` and run
 `systemctl daemon-reload`.
 
+You may want to read the [podman-systemd.unit documentation](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
+to see all options and fully understand the Quadlet files.
+
 ## Short Maintenance Guide
 
 You'll have to run  `systemctl daemon-reload` every time you edit the files 
@@ -117,4 +119,12 @@ default server location storage. For example, If you wish to use
 +Volume=/mnt/storage/qsm-web:/var/lib/qsm-web
 ```
 
+You can also let Podman manage your storage volume instead:
+
+```ini
+Volume=qsm-data:/var/lib/qsm-web
+```
+
 Remember to run `systemctl daemon-reload` and then restart the service.
+
+For full options, Visit the [podman-container.unit documentation.](https://docs.podman.io/en/latest/markdown/podman-container.unit.5.html#volume-source-volume-host-dir-container-dir-options)

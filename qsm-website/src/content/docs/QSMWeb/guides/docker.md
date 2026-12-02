@@ -31,3 +31,9 @@ docker compose up --build -d
 The server will be started on http://localhost:8080 (and binds to all interfaces), feel
 free to [adjust the port mapping](https://docs.docker.com/reference/compose-file/services/#ports)
 within the `compose.yaml` file.
+
+## Maintenance Guide
+
+To update, Run `git pull` and the Docker Compose up command above again.
+
+At times you may want to jump to a specific commit, Run `git checkout <commit>` (For example, `git checkout 4eeca32`) then run the Docker Compose up command.
