@@ -54,9 +54,7 @@ export default defineConfig({
                     translations: {
                         th: "ไกด์ QSM.Windows",
                     },
-                    items: [
-                        { autogenerate: { directory: "QSMWin/guides" } },
-                    ],
+                    items: [{ autogenerate: { directory: "QSMWin/guides" } }],
                 },
                 {
                     label: "QSM.Windows Reference",
@@ -84,6 +82,7 @@ export default defineConfig({
                                 { slug: "qsmweb/guides/linux-build" },
                                 { slug: "qsmweb/guides/podman" },
                                 { slug: "qsmweb/guides/docker" },
+                                { slug: "qsmweb/guides/windows-iis" },
                             ],
                         },
                     ],

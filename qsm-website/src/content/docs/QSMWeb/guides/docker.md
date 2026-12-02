@@ -1,5 +1,5 @@
 ---
-title: Docker
+title: Docker Compose
 description: Setting up QSM.Web inside a container with Docker
 ---
 
