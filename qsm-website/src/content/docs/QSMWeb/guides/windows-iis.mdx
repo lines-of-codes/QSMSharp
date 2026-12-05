@@ -18,18 +18,31 @@ supported, This method isn't as thoroughly tested due to the developer mainly
 using Linux.
 :::
 
+Major steps are as follows:
+
+<Steps>
+1. [Install IIS](#installing-iis)
+2. After IIS is installed, Install the [.NET Hosting Bundle](https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer).
+3. Restart IIS
+
+    ```bat
+    net stop was /y
+    net start w3svc
+    ```
+    
+4. Publish QSM.Web
+</Steps>
+
 ## Installing IIS
 
 IIS is available on Windows Server and officially on Windows Pro, Enterprise,
-and Education according to [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/internet-information-services-iis).
-From personal testing, IIS is also available for Windows Home with limited
-features (limiting features that you likely won't need anyway). If you do not
-wish to install an entirely new OS component, for *testing* purposes only, you
-can use [IIS Express](https://learn.microsoft.com/en-us/iis/extensions/introduction-to-iis-express/iis-express-overview).
+and Education, and unofficially on Windows Home with limited features. If you 
+do not wish to install an entirely new OS component, for *testing* purposes 
+only, you can use [IIS Express](https://learn.microsoft.com/en-us/iis/extensions/introduction-to-iis-express/iis-express-overview).
 
-On Windows Server's Server Manager, You can install IIS through the Dashboard.
-Click "Add roles and features", going through the pages and select "Web Server
-(IIS)."
+For Windows Server, Visit [Install IIS 8.5 on Windows Server 2012 R2](https://learn.microsoft.com/en-us/iis/install/installing-iis-85/installing-iis-85-on-windows-server-2012-r2)
+(This is also applicable to IIS 10 on Windows Server 2024, and likely later 
+versions as well)
 
 On regular client version Windows, IIS is available as an [optional feature](https://learn.microsoft.com/en-us/windows/client-management/client-tools/add-remove-hide-features?tabs=gpo&pivots=windows-11).
 Search for **Turn Windows features on or off**
@@ -41,30 +54,10 @@ Search for **Turn Windows features on or off**
 3. Select **Optional features** on the right pane
 4. Scroll down and click **More Windows features**.
 
-Either
-way, Check **Internet Information Services** and click **OK**.
+Either way, Check **Internet Information Services** and click **OK**.
 
 This guide will use the IIS Manager, install it as well. A reboot may be
 required after installing the components.
-
-### Install the .NET hosting bundle
-
-Official Microsoft guide: [Publish an ASP.NET Core app to IIS](https://learn.microsoft.com/en-us/aspnet/core/tutorials/publish-to-iis?view=aspnetcore-11.0&tabs=net-cli)
-and [Hosting Bundle](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0)
-
-*After* (and only after) you installed IIS, Download and run the [.NET Hosting Bundle installer](https://dotnet.microsoft.com/permalink/dotnetcore-current-windows-runtime-bundle-installer).
-This will install the ASP.NET Core runtime and IIS module, so this is required
-even if you previously installed the .NET SDK. You can check that the .NET
-runtime is correctly installed by running `dotnet --list-runtimes`, and it
-should list out `Microsoft.AspNetCore.App` and `Microsoft.NETCore.App`.
-
-You likely will be required to restart IIS after installing the Hosting Bundle,
-You can do so by running the following commands:
-
-```ps
-net stop was /y
-net start w3svc
-```
 
 ## Setting up QSM.Web
 
@@ -74,16 +67,12 @@ Publish QSM.Web:
 dotnet publish -c Release --os win -a x64
 ```
 
-This can be done on any machine, including a machine running Linux. You can
-then send the published files into the server machine (if it isn't this
-machine).
-
 For this guide, We will use `C:\inetpub\qsmweb` as the location for all things
 QSM.Web. You can use any other location you prefer, but remember to adjust
 paths accordingly.
 
-Directly copy the published files into said path (meaning `QSM.Web.exe` should
-be directly in the folder at `C:\inetpub\qsmweb\QSM.Web.exe`)
+Copy the published files into said path (`QSM.Web.exe` should be directly in 
+the folder at `C:\inetpub\qsmweb\QSM.Web.exe`)
 
 Edit `appsettings.jsonc` and add/modify the following properties:
 
