@@ -15,11 +15,13 @@ the lack of separation of concerns issue.
 
 ## Steps
 
-First, Clone the Git repository and go into the directory by running:
+First, Clone the Git repository, go into the directory, and copy the starter config over by running:
 
 ```bash
 git clone https://github.com/lines-of-codes/QSMSharp.git
-cd QSMSharp
+cd QSMSharp/QSM.Web
+cp appsettings.Example.jsonc appsettings.jsonc
+cd ..
 ```
 
 Now, Simply run the following to build and run QSM.Web:

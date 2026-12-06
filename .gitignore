@@ -401,6 +401,8 @@ FodyWeavers.xsd
 
 /QSM.Web/Data/app.db*
 /QSM.Web/status/*
+/QSM.Web/appsettings.jsonc
+/QSM.Web/appsettings.Development.json
 
 # Inno Setup Output
 /QSM.Windows/Output/*.exe

@@ -36,6 +36,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 OutputBaseFilename=QSMWindows-x64-{#MyAppVersion}
 SolidCompression=yes
 WizardStyle=modern dynamic
+Compression=lzma2/ultra64
 
 [Languages]
 #expr EmitLanguagesSection

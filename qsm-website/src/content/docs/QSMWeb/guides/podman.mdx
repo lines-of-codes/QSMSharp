@@ -28,11 +28,14 @@ cd ~
 git clone https://github.com/lines-of-codes/QSMSharp.git
 cd QSMSharp
 sudo cp -r ./misc/quadlet-build/* /etc/containers/systemd/
+cd QSM.Web
+cp appsettings.Example.jsonc appsettings.jsonc
 cd /etc/containers/systemd
-sudo sed -i -e "s|# Replace this|$HOME/QSMSharp|" qsm-web.build
-sudo mkdir /var/lib/qsm-web
-sudo systemctl daemon-reload
-sudo systemctl start qsm-web
+su
+sed -i -e "s|# Replace this|$HOME/QSMSharp|" qsm-web.build
+mkdir /var/lib/qsm-web
+systemctl daemon-reload
+systemctl start qsm-web
 ```
 
 You can, of course, replace the source location to a proper location instead 
@@ -63,7 +66,13 @@ Quadlet files, Which you can simply copy as such:
     sudo cp -r ./misc/quadlet-build/* /etc/containers/systemd/
     ```
 
-4. Now, Edit the file `/etc/containers/systemd/qsm-web.build` and edit the
+4. Copy the configuration template over:
+
+    ```shell
+    cp appsettings.Example.jsonc appsettings.jsonc
+    ```
+
+5. Now, Edit the file `/etc/containers/systemd/qsm-web.build` and edit the
 following line:
 
     ```ini
@@ -77,7 +86,7 @@ following line:
     SetWorkingDirectory=/home/example/QSMSharp
     ```
 
-5. Create the data storage location for QSM.Web:
+6. Create the data storage location for QSM.Web:
 
     ```shell
     sudo mkdir /var/lib/qsm-web
@@ -85,7 +94,7 @@ following line:
 
     It can also be other locations, See [Change data location](#data-location)
 
-6. Run `systemd daemon-reload` and run `systemctl start qsm-web`. It will
+7. Run `systemd daemon-reload` and run `systemctl start qsm-web`. It will
 take a bit long as this will build the container.
 </Steps>
 

@@ -26,7 +26,8 @@ internal static class Program
 		WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 		builder.Configuration.AddJsonFile("appsettings.jsonc", true, true);
-		
+		builder.Configuration.AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", true, true);
+
 		ApplicationConfig.EnsureFolderExists(builder.Configuration.GetValue<string>("QSM:DataFolder"));
 
 		builder.Services.AddSerilog((services, lc) => lc

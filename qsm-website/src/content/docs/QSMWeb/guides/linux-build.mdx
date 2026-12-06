@@ -16,11 +16,13 @@ This guide will walk you through building and installing QSM.Web on your system.
 
 <Steps>
 
-1. Use Git to clone the repository, go into the QSM.Web directory, and build the program
+1. Use Git to clone the repository, go into the QSM.Web directory, copy the 
+    starter config, and build the program
 
     ```bash
     git clone https://github.com/lines-of-codes/QSMSharp.git
-    cd QSM.Web
+    cd QSMSharp/QSM.Web
+    cp appsettings.Example.jsonc appsettings.jsonc
     dotnet publish -c Release
     ```
 

@@ -10,6 +10,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <None Update="appsettings.Example.jsonc">
+          <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+        </None>
         <None Update="Data\app.db" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
         <None Update="Utilities\JavaCheck.jar">
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -122,5 +125,7 @@
       <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\js\bootstrap.min.js" />
       <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map" />
     </ItemGroup>
+
+    <ProjectExtensions><VisualStudio><UserProperties appsettings_1jsonc__JsonSchema="https://www.schemastore.org/appsettings.json" /></VisualStudio></ProjectExtensions>
 
 </Project>
