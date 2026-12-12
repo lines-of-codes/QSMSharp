@@ -72,13 +72,19 @@ else
     {
         if (_finishedDownloading) return;
         
-        var confirm = await Js.InvokeAsync<bool>("window.confirm", "The installation isn't complete. Are you sure you want to leave this page?");
+        try
+        {
+            var confirm = await Js.InvokeAsync<bool>("window.confirm", "The installation isn't complete. Are you sure you want to leave this page?");
 
-        if (!confirm) ctx.PreventNavigation();
+            if (!confirm) ctx.PreventNavigation();
+        }
+        catch (JSDisconnectedException ex)
+        {
+            Log.LogWarning(ex, "JavaScript client disconnected while handling location change");
+            ctx.PreventNavigation();
+        }
     }
 
-    private ValueTask Alert(string message) => Js.InvokeVoidAsync("window.alert", message);
-    
     private async Task<bool> DownloadFileAsync(int index, string url, string dest)
     {
         using var client = HttpClientFactory.CreateClient(ApplicationConfig.HttpDownloadClient);
@@ -153,19 +159,19 @@ else
     {
         if (SelectedVersion == null)
         {
-            await Alert("Unexpected Error: Selected modpack version is null.");
+            await Js.Alert("Unexpected Error: Selected modpack version is null.");
             return;
         }
 
         if (Name == null || ServerPath == null)
         {
-            await Alert("Unexpected Error: Name or server path is null.");
+            await Js.Alert("Unexpected Error: Name or server path is null.");
             return;
         }
 
         if (!SelectedVersion.FileName.EndsWith(".mrpack"))
         {
-            await Alert("Error: The modpack file does not have the expected \".mrpack\" file extension.");
+            await Js.Alert("Error: The modpack file does not have the expected \".mrpack\" file extension.");
             return;
         }
 
@@ -177,7 +183,7 @@ else
 
         if (SelectedVersion.DownloadUri == null)
         {
-            await Alert("Unexpected Error: Download URL is null.");
+            await Js.Alert("Unexpected Error: Download URL is null.");
             return;
         }
         
@@ -198,8 +204,8 @@ else
 
         if (SelectedVersion.Hash != fileHash)
         {
-            await Alert("Error: Modpack file integrity check failed. File is likely corrupted, Installation aborted.");
-            Log.LogError("Integrity check failed, File \"{PackPath}\" does not match provided hash.", packPath);
+            await Js.Alert("Error: Modpack file integrity check failed. File is likely corrupted, Installation aborted.");
+            Log.LogError("Integrity check failed, File \"{PackPath}\" does not match provided hash", packPath);
             Log.LogTrace("Remote hash: {RemoteHash}", SelectedVersion.Hash);
             Log.LogTrace("File hash: {Hash}", fileHash);
         }

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using QSM.Core.JavaProvider;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 

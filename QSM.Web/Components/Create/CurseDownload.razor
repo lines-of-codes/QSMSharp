@@ -9,7 +9,6 @@
 @using QSM.Core.Utilities
 @using QSM.Web.Data
 @using QSM.Web.Utilities
-@using Serilog
 
 @inherits ComponentBase
 
@@ -18,6 +17,7 @@
 @inject CurseForgeProvider Curse
 @inject ApplicationConfig AppConfig
 @inject NavigationManager NavMan
+@inject ILogger<CurseDownload> Log
 @inject IJSRuntime Js
 
 <NavigationLock OnBeforeInternalNavigation="InternalLocationChange" ConfirmExternalNavigation="true" />
@@ -90,13 +90,20 @@ else
     private async Task InternalLocationChange(LocationChangingContext ctx)
     {
         if (_finishedDownloading) return;
+
+        try
+        {
+            var confirm = await Js.InvokeAsync<bool>("window.confirm", "The installation isn't complete. Are you sure you want to leave this page?");
+
+            if (!confirm) ctx.PreventNavigation();
+        }
+        catch (JSDisconnectedException ex)
+        {
+            Log.LogWarning(ex, "JavaScript client disconnected while handling location change");
+            ctx.PreventNavigation();
+        }
         
-        var confirm = await Js.InvokeAsync<bool>("window.confirm", "The installation isn't complete. Are you sure you want to leave this page?");
-
-        if (!confirm) ctx.PreventNavigation();
     }
-
-    private ValueTask Alert(string message) => Js.InvokeVoidAsync("window.alert", message);
     
     private async Task<bool> DownloadFileAsync(int index, string url, string dest)
     {
@@ -157,19 +164,19 @@ else
     {
         if (SelectedVersion == null)
         {
-            await Alert("Unexpected Error: Selected modpack version is null.");
+            await Js.Alert("Unexpected Error: Selected modpack version is null.");
             return;
         }
 
         if (Name == null || ServerPath == null)
         {
-            await Alert("Unexpected Error: Name or server path is null.");
+            await Js.Alert("Unexpected Error: Name or server path is null.");
             return;
         }
 
         if (!SelectedVersion.FileName.EndsWith(".zip"))
         {
-            await Alert("Error: The modpack file does not have the expected \".zip\" file extension.");
+            await Js.Alert("Error: The modpack file does not have the expected \".zip\" file extension.");
             return;
         }
 
@@ -181,7 +188,7 @@ else
 
         if (SelectedVersion.DownloadUri == null)
         {
-            await Alert("Unexpected Error: Download URL is null.");
+            await Js.Alert("Unexpected Error: Download URL is null.");
             return;
         }
         
@@ -202,10 +209,10 @@ else
 
         if (SelectedVersion.Hash != fileHash)
         {
-            await Alert("Error: Modpack file integrity check failed. File is likely corrupted, Installation aborted.");
-            Log.Error("Integrity check failed, File \"{PackPath}\" does not match provided hash.", packPath);
-            Log.Verbose("Remote hash: {RemoteHash}", SelectedVersion.Hash);
-            Log.Verbose("File hash: {Hash}", fileHash);
+            await Js.Alert("Error: Modpack file integrity check failed. File is likely corrupted, Installation aborted.");
+            Log.LogError("Integrity check failed, File \"{PackPath}\" does not match provided hash", packPath);
+            Log.LogTrace("Remote hash: {RemoteHash}", SelectedVersion.Hash);
+            Log.LogTrace("File hash: {Hash}", fileHash);
         }
 
         _currentAction = "Extracting modpack file...";
@@ -309,7 +316,9 @@ else
     {
         foreach (var mod in _missingMods)
         {
+            #pragma warning disable BL0016
             Js.InvokeVoidAsync("open", mod.Url, "_blank", "noreferrer");
+            #pragma warning restore BL0016
         }
     }
 

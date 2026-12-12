@@ -1,4 +1,4 @@
-﻿namespace QSM.Web.Utilities;
+﻿namespace QSM.Core.JavaProvider;
 
 public class JavaInstallation
 {

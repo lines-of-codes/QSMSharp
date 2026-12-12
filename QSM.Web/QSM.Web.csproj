@@ -24,7 +24,7 @@
 
     <ItemGroup>
         <PackageReference Include="cuid.net" Version="7.1.0" />
-        <PackageReference Include="HtmlSanitizer" Version="11.0.26" />
+        <PackageReference Include="HtmlSanitizer" Version="11.0.75" />
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
         <PackageReference Include="Markdig" Version="1.6.0" />
         <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
@@ -36,10 +36,10 @@
         </PackageReference>
         <PackageReference Include="Net.Codecrete.QrCodeGenerator" Version="3.2.1" />
         <PackageReference Include="Octokit" Version="14.0.0" />
-        <PackageReference Include="Serilog" Version="4.4.0" />
-        <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
-        <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
-        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+        <PackageReference Include="Serilog" Version="4.4.2" />
+        <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
+        <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
         <PackageReference Include="Tomlyn" Version="2.11.1" />
     </ItemGroup>
 
