@@ -23,14 +23,14 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="cuid.net" Version="7.1.0" />
-        <PackageReference Include="HtmlSanitizer" Version="11.0.75" />
+        <PackageReference Include="cuid.net" Version="8.0.0" />
+        <PackageReference Include="HtmlSanitizer" Version="11.0.112" />
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
-        <PackageReference Include="Markdig" Version="1.6.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+        <PackageReference Include="Markdig" Version="1.8.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -40,7 +40,7 @@
         <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
         <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
         <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
-        <PackageReference Include="Tomlyn" Version="2.11.1" />
+        <PackageReference Include="Tomlyn" Version="2.11.6" />
     </ItemGroup>
 
     <ItemGroup>
