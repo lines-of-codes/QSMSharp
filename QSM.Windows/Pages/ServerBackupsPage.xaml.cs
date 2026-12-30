@@ -22,7 +22,7 @@ namespace QSM.Windows.Pages;
 public sealed partial class ServerBackupsPage : Page
 {
 	int _metadataIndex;
-	ServerMetadata _metadata;
+	ServerMetadata _metadata = null!;
 	private readonly ExtendedObservableCollection<BackupItem> _backups = [];
 
 	public ServerBackupsPage()

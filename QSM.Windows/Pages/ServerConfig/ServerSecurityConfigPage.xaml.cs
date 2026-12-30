@@ -26,7 +26,7 @@ public sealed partial class ServerSecurityConfigPage : Page
 	}
 
 	SecurityOptions _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	static readonly Version s_changedVersion = new("1.21.9");
 

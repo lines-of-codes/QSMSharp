@@ -24,7 +24,7 @@ public sealed partial class ServerSummaryPage : Page
 
 	ResourceLoader _resourceLoader;
 	int _metadataIndex;
-	ServerMetadata _metadata;
+	ServerMetadata _metadata = null!;
 	bool ProcessExitWatched;
 
 	public ServerSummaryPage()
@@ -93,7 +93,7 @@ public sealed partial class ServerSummaryPage : Page
 		base.OnNavigatedFrom(e);
 	}
 
-	void OnServerProcessExited(object sender, EventArgs e)
+	void OnServerProcessExited(object? sender, EventArgs e)
 	{
 		StartButton.IsEnabled = true;
 		StopButton.IsEnabled = false;

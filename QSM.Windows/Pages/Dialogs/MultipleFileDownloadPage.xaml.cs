@@ -56,8 +56,8 @@ public sealed partial class MultipleFileDownloadPage : Page
 		Queue<FileDownloadRequest> files = new(mods.Select(mod => new FileDownloadRequest()
 		{
 			Destination = Path.Combine(folderPath, mod.FileName),
-			DownloadLocations = [mod.DownloadUri],
-			Hash = mod.Hash,
+			DownloadLocations = [mod.DownloadUri ?? string.Empty],
+			Hash = mod.Hash ?? string.Empty,
 			HashAlgorithm = mod.HashAlgorithm
 		}));
 

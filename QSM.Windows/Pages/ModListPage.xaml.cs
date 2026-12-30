@@ -19,7 +19,7 @@ namespace QSM.Windows.Pages;
 public sealed partial class ModListPage : Page
 {
 	int _metadataIndex;
-	string _modsFolderPath;
+	string _modsFolderPath = string.Empty;
 	System.Collections.Generic.List<string> _allMods = [];
 	readonly ExtendedObservableCollection<string> _mods = [];
 

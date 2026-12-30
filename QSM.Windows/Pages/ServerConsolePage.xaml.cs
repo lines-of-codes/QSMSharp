@@ -74,7 +74,7 @@ public sealed partial class ServerConsolePage : Page
 				});
 				ScrollToEnd();
 			});
-		process.ErrorDataReceived += (sender, args) => AppendError(args.Data);
+		process.ErrorDataReceived += (sender, args) => AppendError(args.Data ?? string.Empty);
 
 		base.OnNavigatedTo(e);
 	}
@@ -102,7 +102,7 @@ public sealed partial class ServerConsolePage : Page
 	{
 		if (e.Key == VirtualKey.Enter)
 		{
-			if (!ServerProcessManager.Instance.Processes.TryGetValue(_serverGuid, out var process) && process.HasExited)
+			if (!ServerProcessManager.Instance.Processes.TryGetValue(_serverGuid, out var process) || process.HasExited)
 				return;
 
 			await process.StandardInput.WriteLineAsync(CommandInput.Text);

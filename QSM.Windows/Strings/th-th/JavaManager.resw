@@ -129,11 +129,17 @@
   <data name="PathColHead.Text" xml:space="preserve">
     <value>ที่อยู่</value>
   </data>
+  <data name="PickInstall" xml:space="preserve">
+    <value>เลือกการติดตั้ง Java</value>
+  </data>
   <data name="PickJavaFolder.Text" xml:space="preserve">
     <value>โฟลเดอร์</value>
   </data>
   <data name="PickJavaZip.Text" xml:space="preserve">
     <value>ไฟล์ Zip</value>
+  </data>
+  <data name="ScanJavaInstall.Text" xml:space="preserve">
+    <value>ค้นหาการติดตั้ง Java</value>
   </data>
   <data name="TermsText.Text" xml:space="preserve">
     <value>ดูเงื่อนไข/สัญญาอนุญาตของผู้ให้บริการนี้ได้ที่ </value>

@@ -31,7 +31,7 @@ public sealed partial class ServerPerformanceConfigPage : Page
 	}
 
 	PerformanceSettings _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	public ServerPerformanceConfigPage()
 	{

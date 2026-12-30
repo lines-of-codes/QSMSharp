@@ -8,7 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel>
+    <StackPanel Spacing="12">
         <TextBlock x:Name="Description" TextWrapping="WrapWholeWords" x:Uid="/Dialogs/RemovalDescription" />
         <CheckBox x:Name="DeleteFileCheckbox" x:Uid="/Dialogs/DeleteFileCheckbox" />
     </StackPanel>

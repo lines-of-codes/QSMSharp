@@ -34,7 +34,7 @@ public sealed partial class ServerMiscConfigPage : Page
 	}
 
 	MiscOptions _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	public ServerMiscConfigPage()
 	{

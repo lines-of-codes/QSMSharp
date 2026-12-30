@@ -64,9 +64,7 @@ public static partial class JavaSearch
 			if (!Directory.Exists(dirPath)) return;
 
 			javas.UnionWith(Directory.EnumerateDirectories(dirPath)
-				.Where(entry => filter is null || filter(entry))
-				.SelectMany(entry => new[] { Path.Join(entry, "jre/bin/java"), Path.Join(entry, "bin/java") } )
-				.Where(File.Exists));
+				.Where(entry => filter is null || filter(entry)));
 		}
 	}
 }

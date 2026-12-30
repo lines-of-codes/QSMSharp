@@ -13,10 +13,10 @@ namespace QSM.Windows.Pages.ServerConfig;
 /// </summary>
 public sealed partial class ServerConfigurationPage : Page
 {
-	public static event Action ConfigNavigatingFrom;
+	public static event Action? ConfigNavigatingFrom;
 
 	int _metadataIndex;
-	ServerMetadata _metadata;
+	ServerMetadata _metadata = null!;
 
 	public ServerConfigurationPage()
 	{

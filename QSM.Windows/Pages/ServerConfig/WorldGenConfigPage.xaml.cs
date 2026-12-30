@@ -36,8 +36,8 @@ public sealed partial class WorldGenConfigPage : Page
 	}
 
 	WorldSettings _worldSettings = new();
-	ServerProperties _serverProps;
-	ServerMetadata _metadata;
+	ServerProperties _serverProps = null!;
+	ServerMetadata _metadata = null!;
 	ExtendedObservableCollection<string> _levelTypes =
 	[
 		"normal",

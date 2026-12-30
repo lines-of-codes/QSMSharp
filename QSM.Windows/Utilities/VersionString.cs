@@ -5,9 +5,9 @@ namespace QSM.Windows.Utilities;
 class VersionString
 {
 	public string Major;
-	public string Minor;
-	public string Build;
-	public string Revision;
+	public string Minor = "0";
+	public string Build = "0";
+	public string Revision = "0";
 
 	public VersionString(string VersionString)
 	{

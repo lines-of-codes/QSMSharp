@@ -17,7 +17,7 @@ namespace QSM.Windows;
 public sealed partial class ServerManagementPage : Page
 {
 	int _metadataIndex;
-	ServerMetadata _metadata;
+	ServerMetadata _metadata = null!;
 
 	public ServerManagementPage()
 	{
@@ -30,7 +30,7 @@ public sealed partial class ServerManagementPage : Page
 		_metadata = ApplicationData.Configuration.Servers[_metadataIndex];
 
 		if (ServerSettings.TryLoadJson(_metadata.QsmConfigFile, out var settings))
-			ApplicationData.ServerSettings[_metadata.Guid] = settings;
+			ApplicationData.ServerSettings[_metadata.Guid] = settings!;
 
 		ConfigurationNavigationView.SelectedItem = SummaryTab;
 

@@ -19,7 +19,7 @@ public sealed partial class NewServerPage : Page
 
 	private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
 	{
-		Type page = null;
+		Type? page = null;
 
 		switch (((NavigationViewItem)sender.SelectedItem).Name)
 		{

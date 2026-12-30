@@ -5,8 +5,8 @@ namespace QSM.Windows;
 
 internal static class AppEvents
 {
-	public static event Action<ServerMetadata> NewServerAdded;
-	public static event Action<ServerMetadata> ServerRemoved;
+	public static event Action<ServerMetadata>? NewServerAdded;
+	public static event Action<ServerMetadata>? ServerRemoved;
 
 	public static void AddNewServer(ServerMetadata metadata)
 	{

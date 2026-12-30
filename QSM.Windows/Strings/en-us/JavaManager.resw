@@ -129,11 +129,17 @@
   <data name="PathColHead.Text" xml:space="preserve">
     <value>Path</value>
   </data>
+  <data name="PickInstall" xml:space="preserve">
+    <value>Pick a Java installation</value>
+  </data>
   <data name="PickJavaFolder.Text" xml:space="preserve">
     <value>Folder</value>
   </data>
   <data name="PickJavaZip.Text" xml:space="preserve">
     <value>Zip archive</value>
+  </data>
+  <data name="ScanJavaInstall.Text" xml:space="preserve">
+    <value>Scan for Java</value>
   </data>
   <data name="TermsText.Text" xml:space="preserve">
     <value>View this provider's terms/license at </value>

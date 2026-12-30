@@ -14,7 +14,7 @@ namespace QSM.Windows.Pages;
 
 public sealed partial class ServerListPage : Page
 {
-	public static event Action<int> EulaAccept;
+	public static event Action<int>? EulaAccept;
 
 	private readonly ObservableCollection<WinServerInfo> _serverList = [];
 	private static readonly Dictionary<ServerSoftwares, string> s_softwareIconPaths = new()
@@ -110,15 +110,15 @@ public sealed partial class ServerListPage : Page
 
 public class NavItem
 {
-	public string Text { get; set; }
-	public IconElement Icon { get; set; }
+	public string Text { get; set; } = string.Empty;
+	public IconElement? Icon { get; set; }
 }
 
 [ContentProperty(Name = "ItemTemplate")]
 partial class MenuItemTemplateSelector : DataTemplateSelector
 {
-	public DataTemplate ItemTemplate { get; set; }
-	public DataTemplate NavItemTemplate { get; set; }
+	public DataTemplate ItemTemplate { get; set; } = null!;
+	public DataTemplate NavItemTemplate { get; set; } = null!;
 
 	protected override DataTemplate SelectTemplateCore(object item)
 	{

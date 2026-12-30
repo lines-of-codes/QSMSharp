@@ -35,7 +35,7 @@ internal static class ApplicationData
 		if (!File.Exists(ConfigFile)) return;
 		Configuration = JsonSerializer.Deserialize(
 			File.ReadAllText(ConfigFile),
-			ApplicationConfigurationContext.Default.ApplicationConfiguration);
+			ApplicationConfigurationContext.Default.ApplicationConfiguration)!;
 	}
 
 	public static void SaveConfiguration()

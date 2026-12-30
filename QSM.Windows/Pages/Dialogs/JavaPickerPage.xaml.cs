@@ -1,5 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.Windows.ApplicationModel.Resources;
+using QSM.Core.JavaProvider;
 using QSM.Windows.Utilities;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -28,12 +30,15 @@ public sealed partial class JavaPickerPage : Page
 
 	public ContentDialog CreateDialog(Page page)
 	{
+		var commonLoader = new ResourceLoader("QSM.Windows.pri", "Common");
+		var javaLoader = new ResourceLoader("QSM.Windows.pri", "JavaManager");
+
 		ContentDialog dialog = new()
 		{
 			XamlRoot = page.XamlRoot,
 			Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
-			Title = "Pick a Java installation",
-			PrimaryButtonText = "Select",
+			Title = javaLoader.GetString("/PickInstall"),
+			PrimaryButtonText = commonLoader.GetString("/SelectLabel"),
 			IsSecondaryButtonEnabled = false,
 			DefaultButton = ContentDialogButton.Primary,
 			Content = this

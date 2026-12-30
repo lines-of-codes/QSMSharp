@@ -22,7 +22,7 @@ public sealed partial class ServerDebugConfigPage : Page
 	}
 
 	DebugSettings _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	public ServerDebugConfigPage()
 	{

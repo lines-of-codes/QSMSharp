@@ -39,7 +39,7 @@ public sealed partial class GameplayConfigPage : Page
 	}
 
 	private readonly Gameplay _settingsData = new();
-	private ServerProperties _serverProps;
+	private ServerProperties _serverProps = null!;
 
 	public GameplayConfigPage()
 	{

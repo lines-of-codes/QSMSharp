@@ -33,17 +33,16 @@ public sealed partial class ModrinthImportPage : Page
 	readonly ExtendedObservableCollection<ModPluginDownloadInfo> _availableVersions = [];
 	readonly ExtendedObservableCollection<Category> _categories = [];
 
-	ModPluginInfo _selectedMod;
+	ModPluginInfo? _selectedMod;
 
 	public ModrinthImportPage()
 	{
 		this.InitializeComponent();
+		_modrinth = Program.Hoster.Services.GetRequiredService<ModrinthProvider>();
 	}
 
 	protected override async void OnNavigatedTo(NavigationEventArgs e)
 	{
-		_modrinth = Program.Hoster.Services.GetService<ModrinthProvider>();
-
 		var searchResults = (await _modrinth.SearchAsync(projectType: ModrinthProvider.ProjectType.Modpack))
 			.Select(modpack =>
 			{
@@ -93,7 +92,7 @@ public sealed partial class ModrinthImportPage : Page
 		string packPath = Path.Combine(ApplicationData.DownloadFolderPath, StringUtility.TurnIntoValidFileName(selected.FileName));
 
 		if (!File.Exists(packPath))
-			await downloadPage.DownloadFileAsync(selected.DownloadUri, packPath);
+			await downloadPage.DownloadFileAsync(selected.DownloadUri!, packPath);
 
 		using var sha512 = SHA512.Create();
 
@@ -180,7 +179,7 @@ public sealed partial class ModrinthImportPage : Page
 
 		_selectedMod = await _modrinth.GetDetailedInfoAsync(_selectedMod);
 
-		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl));
+		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl!));
 		ModName.Text = _selectedMod.Name;
 		OwnerLabel.Text = _selectedMod.Owner;
 
@@ -263,6 +262,6 @@ public sealed partial class ModrinthImportPage : Page
 
 	private void OpenBrowser_Click(object sender, RoutedEventArgs e)
 	{
-		Process.Start(@"C:\Windows\explorer.exe", _selectedMod.Url);
+		Process.Start(@"C:\Windows\explorer.exe", _selectedMod!.Url);
 	}
 }

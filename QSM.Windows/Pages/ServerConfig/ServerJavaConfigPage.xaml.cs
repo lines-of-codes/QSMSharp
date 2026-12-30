@@ -67,7 +67,7 @@ public sealed partial class ServerJavaConfigPage : Page
 
 		JvmArgsInput.Text = ServerSettings.Java.JvmArgs;
 
-		if (s_jvmArgPresetInverse.TryGetValue(JvmArgsInput.Text, out string presetName))
+		if (s_jvmArgPresetInverse.TryGetValue(JvmArgsInput.Text, out string? presetName))
 		{
 			JvmArgPresetSelector.SelectedItem = presetName;
 		}
@@ -84,7 +84,7 @@ public sealed partial class ServerJavaConfigPage : Page
 
 	private void JvmArgPresetSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
 	{
-		if (s_jvmArgPresets.TryGetValue((string)JvmArgPresetSelector.SelectedItem, out string args))
+		if (s_jvmArgPresets.TryGetValue((string)JvmArgPresetSelector.SelectedItem, out string? args))
 		{
 			if (JvmArgsInput == null) return;
 			JvmArgsInput.Text = args;
@@ -94,7 +94,7 @@ public sealed partial class ServerJavaConfigPage : Page
 
 	private void JvmArgsInput_TextChanged(object sender, TextChangedEventArgs e)
 	{
-		if (s_jvmArgPresetInverse.TryGetValue(JvmArgsInput.Text, out string presetName))
+		if (s_jvmArgPresetInverse.TryGetValue(JvmArgsInput.Text, out string? presetName))
 		{
 			JvmArgPresetSelector.SelectedItem = presetName;
 			return;

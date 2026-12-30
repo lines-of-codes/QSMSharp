@@ -20,7 +20,7 @@ public class ServerProcessManager
 		public string Message { get; init; } = message;
 	}
 
-	private static ServerProcessManager s_instance = null;
+	private static ServerProcessManager s_instance = null!;
 	public static ServerProcessManager Instance
 	{
 		get
@@ -33,7 +33,7 @@ public class ServerProcessManager
 	public Dictionary<Guid, Process> Processes { get; private set; } = [];
 	public Dictionary<Guid, List<OutputCache>> ProcessOutputs { get; private set; } = [];
 
-	public static event Action<ServerMetadata> EulaPrompt;
+	public static event Action<ServerMetadata>? EulaPrompt;
 
 	public Process StartServer(int metadataIndex, Guid serverGuid)
 	{
@@ -87,13 +87,13 @@ public class ServerProcessManager
 
 		process.OutputDataReceived += (sender, e) =>
 		{
-			ProcessOutputs[serverGuid].Add(new(OutputType.Normal, e.Data));
+			ProcessOutputs[serverGuid].Add(new(OutputType.Normal, e.Data ?? string.Empty));
 			if (e.Data?.Contains("You need to agree to the EULA in order to run the server. Go to eula.txt for more info.") ?? false)
 			{
 				EulaPrompt?.Invoke(metadata);
 			}
 		};
-		process.ErrorDataReceived += (sender, e) => ProcessOutputs[serverGuid].Add(new(OutputType.Error, e.Data));
+		process.ErrorDataReceived += (sender, e) => ProcessOutputs[serverGuid].Add(new(OutputType.Error, e.Data ?? string.Empty));
 
 		process.Start();
 		process.BeginOutputReadLine();

@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:QSM.Windows.Pages.Dialogs"
     xmlns:settings="using:QSM.Windows.Pages.Settings"
-    xmlns:utils="using:QSM.Windows.Utilities"
+    xmlns:jp="using:QSM.Core.JavaProvider"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
@@ -21,17 +21,17 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="Version" />
+                    x:Uid="/JavaManager/VersionColHead" />
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="Vendor"
-                   Grid.Column="1" />
+                    x:Uid="/JavaManager/VendorColHead"
+                    Grid.Column="1" />
                 <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   Text="Path"
-                   Grid.Column="2" />
+                    x:Uid="/JavaManager/PathColHead"
+                    Grid.Column="2" />
             </Grid>
         </ListView.Header>
         <ListView.ItemTemplate>
-            <DataTemplate x:DataType="utils:JavaInstallation">
+            <DataTemplate x:DataType="jp:JavaInstallation">
                 <Grid ColumnSpacing="16">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="75" />

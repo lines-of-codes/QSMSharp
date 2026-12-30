@@ -13,7 +13,7 @@ internal partial class DataUnitConverter : IValueConverter
 		return SizeUnitConversion.BytesToAppropriateUnit((long)value);
 	}
 
-	public object ConvertBack(object value, Type targetType, object parameter, string language)
+	public object? ConvertBack(object value, Type targetType, object parameter, string language)
 	{
 		return null;
 	}

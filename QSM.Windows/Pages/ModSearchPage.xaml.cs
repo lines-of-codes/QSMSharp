@@ -25,9 +25,9 @@ namespace QSM.Windows;
 public sealed partial class ModSearchPage : Page
 {
 	int _metadataIndex;
-	ModPluginInfo _selectedMod;
-	ServerMetadata _metadata;
-	ProviderInfo _currentProvider;
+	ModPluginInfo? _selectedMod;
+	ServerMetadata _metadata = null!;
+	ProviderInfo _currentProvider = null!;
 	readonly List<ModPluginDownloadInfo> _selectedMods = [];
 	readonly ObservableCollection<ProviderInfo> _providers = [];
 	readonly ExtendedObservableCollection<ModPluginInfo> _searchResults = [];
@@ -53,7 +53,7 @@ public sealed partial class ModSearchPage : Page
 			{
 				Icon = "/Assets/ModPluginProvider/hangar-logo.svg",
 				ProviderName = "PaperMC Hangar",
-				Provider = Program.Hoster.Services.GetService<PaperMCHangarProvider>()
+				Provider = Program.Hoster.Services.GetRequiredService<PaperMCHangarProvider>()
 			});
 		}
 
@@ -61,14 +61,14 @@ public sealed partial class ModSearchPage : Page
 		{
 			Icon = "/Assets/ModPluginProvider/modrinth-logo.svg",
 			ProviderName = "Modrinth",
-			Provider = Program.Hoster.Services.GetService<ModrinthProvider>()
+			Provider = Program.Hoster.Services.GetRequiredService<ModrinthProvider>()
 		});
 
 		_providers.Add(new()
 		{
 			Icon = "/Assets/ModPluginProvider/curseforge-orange-logo.svg",
 			ProviderName = "CurseForge",
-			Provider = Program.Hoster.Services.GetService<CurseForgeProvider>()
+			Provider = Program.Hoster.Services.GetRequiredService<CurseForgeProvider>()
 		});
 
 		ProviderSelector.SelectedIndex = 0;
@@ -109,7 +109,7 @@ public sealed partial class ModSearchPage : Page
 			_selectedMod.LongDescription = _htmlConverter.Convert(_selectedMod.LongDescription);
 		}
 
-		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl));
+		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl!));
 		ModName.Text = _selectedMod.Name;
 		OwnerLabel.Text = _selectedMod.Owner;
 
@@ -140,7 +140,7 @@ public sealed partial class ModSearchPage : Page
 
 		try
 		{
-			ModPluginDownloadInfo[] versions = await _currentProvider.Provider.GetVersionsAsync(_currentProvider.ProviderName == "CurseForge" ? _selectedMod.Id.ToString() : _selectedMod.Slug, ServerMetadata.Selected);
+			ModPluginDownloadInfo[] versions = await _currentProvider.Provider.GetVersionsAsync(_currentProvider.ProviderName == "CurseForge" ? _selectedMod.Id!.ToString()! : _selectedMod.Slug, ServerMetadata.Selected);
 
 			_availableVersions.Clear();
 			_availableVersions.AddRange(versions);
@@ -266,6 +266,6 @@ public sealed partial class ModSearchPage : Page
 
 	private void OpenBrowser_Click(object sender, RoutedEventArgs e)
 	{
-		Process.Start(@"C:\Windows\explorer.exe", _selectedMod.Url);
+		Process.Start(@"C:\Windows\explorer.exe", _selectedMod!.Url);
 	}
 }

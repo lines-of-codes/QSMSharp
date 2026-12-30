@@ -24,7 +24,7 @@ public sealed partial class JavaManagementPage : Page
 		FrameNavigationOptions navOptions = new();
 		navOptions.TransitionInfoOverride = args.RecommendedNavigationTransitionInfo;
 		navOptions.IsNavigationStackEnabled = false;
-		Type targetPage = null;
+		Type? targetPage = null;
 		var viewItem = (NavigationViewItem)ManagementNavigationView.SelectedItem;
 
 		switch (viewItem.Name)

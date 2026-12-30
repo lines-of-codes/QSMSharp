@@ -7,6 +7,7 @@ using QSM.Windows.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Windows.Storage;
@@ -153,6 +154,12 @@ public sealed partial class CreateServerPage : Page
 		);
 
 		ServerSettings settings = new();
+
+		var java = ApplicationData.Configuration.JavaInstallations.FirstOrDefault();
+		if (java is not null)
+		{
+			settings.Java.JavaHome = java;
+		}
 
 		await settings.SaveJsonAsync(metadata.QsmConfigFile);
 

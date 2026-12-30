@@ -16,7 +16,7 @@ namespace QSM.Windows;
 
 public static class Program
 {
-	public static IHost Hoster { get; private set; }
+	public static IHost Hoster { get; private set; } = null!;
 
 	public static void Main(string[] args)
 	{
@@ -28,8 +28,8 @@ public static class Program
 				Path.Combine(ApplicationData.LogsFolderPath, "WinQSM.txt"),
 				rollingInterval: RollingInterval.Day)
 			.CreateLogger();
-
-		Bootstrap.Initialize(0x00020005);
+		
+		Bootstrap.Initialize(0x00020007);
 
 		var builder = Host.CreateApplicationBuilder(args);
 

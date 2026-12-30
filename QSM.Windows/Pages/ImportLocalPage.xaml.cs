@@ -59,7 +59,7 @@ public sealed partial class ImportLocalPage : Page
 
 		Directory.CreateDirectory(serverDir);
 
-		var extractor = new MrpackExtractor(Program.Hoster.Services.GetService<IHttpClientFactory>());
+		var extractor = new MrpackExtractor(Program.Hoster.Services.GetRequiredService<IHttpClientFactory>());
 		var extractResult = await MrpackExtractor.ExtractAsync(selected, tempDir);
 		var downloader = extractor.DownloadMods(extractResult.Index, serverDir);
 

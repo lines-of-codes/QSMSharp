@@ -37,7 +37,7 @@ public sealed partial class NetworkConfigPage : Page
 	}
 
 	NetworkSettings _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	public NetworkConfigPage()
 	{

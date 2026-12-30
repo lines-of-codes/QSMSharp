@@ -8,7 +8,7 @@ namespace QSM.Windows;
 
 internal partial class SymbolImageSourceConverter : IValueConverter
 {
-	public object Convert(object value, Type targetType, object parameter, string language)
+	public object? Convert(object value, Type targetType, object parameter, string language)
 	{
 		SymbolImage symbolImage = (SymbolImage)value;
 
@@ -26,7 +26,7 @@ internal partial class SymbolImageSourceConverter : IValueConverter
 		return null;
 	}
 
-	public object ConvertBack(object value, Type targetType, object parameter, string language)
+	public object? ConvertBack(object value, Type targetType, object parameter, string language)
 	{
 		return null;
 	}

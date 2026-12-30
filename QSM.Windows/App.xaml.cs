@@ -73,5 +73,5 @@ public partial class App : Application
 		await Log.CloseAndFlushAsync();
 	}
 
-	public static Window MainWindow { get; private set; }
+	public static Window MainWindow { get; private set; } = null!;
 }

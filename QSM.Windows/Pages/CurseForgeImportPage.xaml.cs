@@ -32,8 +32,8 @@ public sealed partial class CurseForgeImportPage : Page
 	readonly ExtendedObservableCollection<ModPluginInfo> _searchResults = [];
 	readonly ExtendedObservableCollection<ModPluginDownloadInfo> _availableVersions = [];
 	readonly ExtendedObservableCollection<CurseCategory> _categories = [];
-	CurseCategory _modpackCat;
-	ModPluginInfo _selectedMod;
+	CurseCategory _modpackCat = null!;
+	ModPluginInfo? _selectedMod;
 	ReverseMarkdown.Converter _converter = new(new ReverseMarkdown.Config() {
 		Tags = { Unknown = ReverseMarkdown.Config.UnknownTagsOption.Bypass }
 	});
@@ -45,12 +45,12 @@ public sealed partial class CurseForgeImportPage : Page
 	public CurseForgeImportPage()
 	{
 		InitializeComponent();
+
+		_curseforge = Program.Hoster.Services.GetRequiredService<CurseForgeProvider>();
 	}
 
 	protected override async void OnNavigatedTo(NavigationEventArgs e)
 	{
-		_curseforge = Program.Hoster.Services.GetService<CurseForgeProvider>();
-
 		IEnumerable<CurseCategory> categories = await _curseforge.ListCategories();
 
 		_modpackCat = categories.First(c => c.Name == "Modpacks");
@@ -100,7 +100,7 @@ public sealed partial class CurseForgeImportPage : Page
 		string packPath = Path.Combine(ApplicationData.DownloadFolderPath, StringUtility.TurnIntoValidFileName(selected.FileName));
 
 		if (!File.Exists(packPath))
-			await downloadPage.DownloadFileAsync(selected.DownloadUri, packPath);
+			await downloadPage.DownloadFileAsync(selected.DownloadUri!, packPath);
 
 		if (selected.Hash != null)
 		{
@@ -197,7 +197,7 @@ public sealed partial class CurseForgeImportPage : Page
 
 		_selectedMod = await _curseforge.GetDetailedInfoAsync(_selectedMod);
 
-		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl));
+		ModIcon.Source = new BitmapImage(new Uri(_selectedMod.IconUrl!));
 		ModName.Text = _selectedMod.Name;
 		OwnerLabel.Text = _selectedMod.Owner;
 
@@ -210,7 +210,7 @@ public sealed partial class CurseForgeImportPage : Page
 
 		VersionSelector.IsEnabled = true;
 
-		ModPluginDownloadInfo[] versions = await _curseforge.GetVersionsAsync(_selectedMod.Id.ToString());
+		ModPluginDownloadInfo[] versions = await _curseforge.GetVersionsAsync(_selectedMod.Id!.ToString()!);
 
 		_availableVersions.Clear();
 		_availableVersions.AddRange(versions);
@@ -262,6 +262,6 @@ public sealed partial class CurseForgeImportPage : Page
 
 	private void OpenBrowser_Click(object sender, RoutedEventArgs e)
 	{
-		Process.Start(@"C:\Windows\explorer.exe", _selectedMod.Url);
+		Process.Start(@"C:\Windows\explorer.exe", _selectedMod!.Url);
 	}
 }

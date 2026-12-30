@@ -28,7 +28,7 @@ public sealed partial class PlayerInteractConfigPage : Page
 	}
 
 	InteractionSettings _settings = new();
-	ServerProperties _serverProps;
+	ServerProperties _serverProps = null!;
 
 	public PlayerInteractConfigPage()
 	{

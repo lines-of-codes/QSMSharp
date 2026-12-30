@@ -11,9 +11,9 @@ namespace QSM.Windows;
 
 internal class ProviderInfo
 {
-	public string Icon;
-	public string ProviderName;
-	public ModPluginProvider Provider;
+	public required string Icon;
+	public required string ProviderName;
+	public required ModPluginProvider Provider;
 }
 
 /// <summary>
@@ -43,7 +43,7 @@ public sealed partial class ModManagementPage : Page
 			TransitionInfoOverride = args.RecommendedNavigationTransitionInfo,
 			IsNavigationStackEnabled = false
 		};
-		Type targetPage = null;
+		Type? targetPage = null;
 		NavigationViewItem viewItem = (NavigationViewItem)args.SelectedItem;
 
 		switch (viewItem.Name)

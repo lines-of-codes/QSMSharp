@@ -18,13 +18,13 @@ namespace QSM.Windows;
 /// </summary>
 public sealed partial class SettingsPage : Page
 {
-	public static Window JavaWindow { get; private set; }
+	public static Window? JavaWindow { get; private set; }
 	private static readonly string[] s_systemFonts = CanvasTextFormat.GetSystemFontFamilies();
 
 	public SettingsPage()
 	{
 		this.InitializeComponent();
-		VersionText.Text = Assembly.GetEntryAssembly().GetName().Version.ToString();
+		VersionText.Text = Assembly.GetEntryAssembly()?.GetName().Version?.ToString();
 		MonospaceFontSelector.Text = ApplicationData.Configuration.MonospaceFont;
 	}
 
@@ -67,7 +67,7 @@ public sealed partial class SettingsPage : Page
 	private void MonospaceFontSelector_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
 #pragma warning restore CA1822 // Mark members as static
 	{
-		ApplicationData.Configuration.MonospaceFont = args.SelectedItem.ToString();
+		ApplicationData.Configuration.MonospaceFont = (string)args.SelectedItem;
 		ApplicationData.SaveConfiguration();
 	}
 

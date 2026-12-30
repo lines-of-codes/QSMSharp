@@ -24,8 +24,8 @@ public sealed partial class JavaDownloadPage : Page
 {
 	private static readonly Dictionary<string, IJavaProvider> Providers = new()
 	{
-		{ "Azul Zulu", Program.Hoster.Services.GetService<AzulProvider>() },
-		{ "Eclipse Temurin", Program.Hoster.Services.GetService<AdoptiumProvider>() }
+		{ "Azul Zulu", Program.Hoster.Services.GetRequiredService<AzulProvider>() },
+		{ "Eclipse Temurin", Program.Hoster.Services.GetRequiredService<AdoptiumProvider>() }
 	};
 
 	string _selectedProviderName = "Azul Zulu";
@@ -58,7 +58,7 @@ public sealed partial class JavaDownloadPage : Page
 		Run run = new();
 
 		run.Text = provider.Terms;
-		hyperlink.NavigateUri = new Uri(provider.Terms);
+		hyperlink.NavigateUri = new Uri(provider.Terms!);
 
 		hyperlink.Inlines.Add(run);
 		TermsText.Inlines.Add(hyperlink);

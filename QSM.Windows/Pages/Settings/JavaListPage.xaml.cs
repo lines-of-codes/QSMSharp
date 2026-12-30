@@ -1,5 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Org.BouncyCastle.Asn1.X509;
+using QSM.Core.JavaProvider;
 using QSM.Windows.Pages.Dialogs;
 using QSM.Windows.Utilities;
 using System;
@@ -114,5 +116,19 @@ public sealed partial class JavaListPage : Page
 		ApplicationData.Configuration.JavaInstallations.Remove(install.Path);
 		ApplicationData.SaveConfiguration();
 		JavaInstallations.Remove(install);
+	}
+
+	private async void ScanJavaInstall_Click(object sender, RoutedEventArgs e)
+	{
+		var listPage = new JavaAutoListPage();
+		var dialog = listPage.CreateDialog(this);
+		var result = await dialog.ShowAsync();
+
+		if (result != ContentDialogResult.Primary) return;
+
+		var install = listPage.SelectedInstallation;
+		JavaInstallations.Add(install);
+		ApplicationData.Configuration.JavaInstallations.Add(install.Path);
+		ApplicationData.SaveConfiguration();
 	}
 }

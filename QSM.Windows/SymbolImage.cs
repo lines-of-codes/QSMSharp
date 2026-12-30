@@ -5,7 +5,7 @@ namespace QSM.Windows;
 internal class SymbolImage
 {
 	public Symbol? Symbol;
-	public string ImagePath;
+	public string ImagePath = string.Empty;
 
 	public SymbolImage(Symbol symbol) => Symbol = symbol;
 	public SymbolImage(string imagePath) => ImagePath = imagePath;
