@@ -11,7 +11,7 @@ public class QuiltFetcherTest : FetcherTestBase<QuiltFetcher>
 		MockHttpMessageHandler mockHttp = new();
 		mockHttp.Expect("/v3/versions/game")
 			.Respond(
-				"application/json", 
+				"application/json",
 				"""
 				[
 					{
@@ -43,7 +43,7 @@ public class QuiltFetcherTest : FetcherTestBase<QuiltFetcher>
 
 		QuiltFetcher fetcher = CreateFetcher(mockHttp);
 		string[] versions = await fetcher.FetchAvailableMinecraftVersionsAsync();
-		
+
 		Assert.Equal(["26.3", "26.2", "26.1.2"], versions);
 		mockHttp.VerifyNoOutstandingExpectation();
 	}
@@ -65,10 +65,10 @@ public class QuiltFetcherTest : FetcherTestBase<QuiltFetcher>
 					}
 				]
 				""");
-		
+
 		QuiltFetcher fetcher = CreateFetcher(mockHttp);
 		string[] versions = await fetcher.FetchAvailableBuildsAsync(string.Empty);
-		
+
 		Assert.Equal(["0.30.2-beta.1", "0.30.1"], versions);
 		mockHttp.VerifyNoOutstandingExpectation();
 	}
@@ -92,10 +92,10 @@ public class QuiltFetcherTest : FetcherTestBase<QuiltFetcher>
 					}
 				]
 				""");
-		
+
 		QuiltFetcher fetcher = CreateFetcher(mockHttp);
 		string url = await fetcher.GetDownloadUrlAsync(string.Empty, string.Empty);
-		
+
 		Assert.Equal("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/0.15.1/quilt-installer-0.15.1.jar", url);
 		mockHttp.VerifyNoOutstandingExpectation();
 	}

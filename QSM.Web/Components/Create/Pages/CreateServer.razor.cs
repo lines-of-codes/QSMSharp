@@ -8,7 +8,6 @@ using QSM.Core.ServerSoftware;
 using QSM.Web.Data;
 using QSM.Web.Utilities;
 using System.ComponentModel.DataAnnotations;
-using System.Runtime.InteropServices;
 
 namespace QSM.Web.Components.Create.Pages;
 
@@ -16,7 +15,7 @@ namespace QSM.Web.Components.Create.Pages;
 public partial class CreateServer : ComponentBase
 {
 	private Dictionary<ServerSoftwares, InfoFetcher> _infoFetchers = null!;
-	
+
 	[SupplyParameterFromForm] private NewServerModel? Model { get; set; }
 
 	private const long _maxFileSize = 100 * 1024 * 1024; // 100 MiB
@@ -111,7 +110,7 @@ public partial class CreateServer : ComponentBase
 			};
 			ctx.Servers.Add(newServer);
 			await ctx.SaveChangesAsync();
-			
+
 			_processingMessage = "Creating configuration file...";
 			await new ServerSettings().SaveJsonAsync(newServer.ConfigPath);
 		}
@@ -239,7 +238,7 @@ public partial class CreateServer : ComponentBase
 	private async Task OnBeforeLeave(LocationChangingContext ctx)
 	{
 		if (!_isProcessing) return;
-		
+
 		bool confirm = await Js.InvokeAsync<bool>("window.confirm", "The installation isn't complete. Are you sure you want to leave this page?");
 
 		if (!confirm) ctx.PreventNavigation();

@@ -17,24 +17,26 @@ public class ForgeFetcherTest : FetcherTestBase<ForgeFetcher>
 	]
 }");
 		return mockHttp;
-	}	
-	
+	}
+
 	[Fact]
-	public async Task FetchMinecraftVersionsAsync() {
+	public async Task FetchMinecraftVersionsAsync()
+	{
 		ForgeFetcher fetcher = CreateFetcher(CreateMock());
 		string[] result = await fetcher.FetchAvailableMinecraftVersionsAsync();
 
 		Assert.Equal(["26.1", "1.21.11"], result);
 	}
-	
+
 	[Fact]
-	public async Task FetchMinecraftVersionsAsync_CacheTest() {
+	public async Task FetchMinecraftVersionsAsync_CacheTest()
+	{
 		MockHttpMessageHandler mockHttp = CreateMock();
 		ForgeFetcher fetcher = CreateFetcher(mockHttp);
-		
+
 		await fetcher.FetchAvailableMinecraftVersionsAsync();
 		await fetcher.FetchAvailableMinecraftVersionsAsync();
-		
+
 		mockHttp.VerifyNoOutstandingExpectation();
 	}
 
@@ -46,7 +48,7 @@ public class ForgeFetcherTest : FetcherTestBase<ForgeFetcher>
 		await fetcher.FetchAvailableMinecraftVersionsAsync();
 		string[] result1 = await fetcher.FetchAvailableBuildsAsync("26.1");
 		Assert.Equal(["62.0.9", "62.0.8"], result1);
-		
+
 		string[] result2 = await fetcher.FetchAvailableBuildsAsync("26.1");
 		Assert.Equal(["62.0.9", "62.0.8"], result2);
 

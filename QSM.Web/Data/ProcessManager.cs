@@ -37,7 +37,7 @@ public class ProcessManager
 	/// <exception cref="Exception">Failure to load the server's configuration</exception>
 	public async Task RunAsync(ServerInstance server)
 	{
-		if (Processes.TryGetValue(server.Id, out Process? process) && !process.HasExited) 
+		if (Processes.TryGetValue(server.Id, out Process? process) && !process.HasExited)
 			await StopAsync(server.Id);
 
 		if (!ServerSettings.TryLoadJson(server.ConfigPath, out ServerSettings? settings) || settings == null)
@@ -61,10 +61,10 @@ public class ProcessManager
 
 		if (settings.Java.InitMemoryPoolSize > 0)
 			args += $"-Xms{settings.Java.InitMemoryPoolSize}G ";
-		
+
 		if (settings.Java.MaxMemoryPoolSize > 0)
 			args += $"-Xmx{settings.Java.MaxMemoryPoolSize}G ";
-		
+
 		args +=
 			$"{settings.Java.JvmArgs} {GetServerJar(server)} {settings.Java.ProgramArgs}";
 
@@ -97,11 +97,11 @@ public class ProcessManager
 			_serverOutput[server.Id].Add(output);
 			OutputReceived?.Invoke(server.Id, output);
 		};
-		
+
 		process.Exited += (_, _) =>
 		{
 			if (!server.Running) return;
-			
+
 			IDbContextFactory<ApplicationDbContext> dbFactory = App.Services.GetRequiredService<IDbContextFactory<ApplicationDbContext>>();
 			using ApplicationDbContext ctx = dbFactory.CreateDbContext();
 			server.Running = false;
@@ -123,7 +123,7 @@ public class ProcessManager
 	private static string GetServerJar(ServerInstance server)
 	{
 		string serverJar = $"-jar \"{Path.Combine(server.ServerPath!, "server.jar")}\"";
-		
+
 		// Intended to do nothing for software that requires nothing
 		// ReSharper disable once SwitchStatementMissingSomeEnumCasesNoDefault
 		switch (server.Software)
@@ -180,7 +180,7 @@ public class ProcessManager
 		bool processExist = Processes.TryGetValue(id, out var process);
 
 		if (!processExist || process!.HasExited) return;
-		
+
 		await process.StandardInput.WriteLineAsync("stop");
 		await process.WaitForExitAsync();
 	}

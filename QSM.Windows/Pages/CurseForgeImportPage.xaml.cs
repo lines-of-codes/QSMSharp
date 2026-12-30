@@ -34,10 +34,12 @@ public sealed partial class CurseForgeImportPage : Page
 	readonly ExtendedObservableCollection<CurseCategory> _categories = [];
 	CurseCategory _modpackCat = null!;
 	ModPluginInfo? _selectedMod;
-	ReverseMarkdown.Converter _converter = new(new ReverseMarkdown.Config() {
+	ReverseMarkdown.Converter _converter = new(new ReverseMarkdown.Config()
+	{
 		Tags = { Unknown = ReverseMarkdown.Config.UnknownTagsOption.Bypass }
 	});
-	HtmlSanitizer _sanitizer = new(new() {
+	HtmlSanitizer _sanitizer = new(new()
+	{
 		AllowedTags = { "p", "strong", "b", "i", "ins", "del", "h1", "h2", "h3", "h4", "h5", "h6", "a", "span" },
 		AllowedAttributes = { "href" }
 	});

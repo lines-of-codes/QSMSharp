@@ -6,10 +6,11 @@ namespace QSM.Core.Tests.JavaProvider;
 public class AzulProviderTest : FetcherTestBase<AzulProvider>
 {
 	[Fact]
-	public async Task GetAvailableReleasesAsync() {
+	public async Task GetAvailableReleasesAsync()
+	{
 		MockHttpMessageHandler mockHttp = new();
 		mockHttp.When("/metadata/v1/zulu/packages").Respond(
-			"application/json", 
+			"application/json",
 			"""
 			[
 				{
@@ -65,12 +66,13 @@ public class AzulProviderTest : FetcherTestBase<AzulProvider>
 	}
 
 	[Fact]
-	public async Task ListJreAsync() {
+	public async Task ListJreAsync()
+	{
 		var mockHttp = new MockHttpMessageHandler();
 		mockHttp.When("/metadata/v1/zulu/packages")
 				.WithQueryString("java_version", "25")
 				.Respond(
-					"application/json", 
+					"application/json",
 					"""
 					[
 						{
@@ -129,7 +131,7 @@ public class AzulProviderTest : FetcherTestBase<AzulProvider>
 		mockHttp.When("/metadata/v1/zulu/packages")
 				.WithQueryString("java_version", "25")
 				.Respond(
-					"application/json", 
+					"application/json",
 					"""
 					[
 						{

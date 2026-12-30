@@ -6,5 +6,5 @@ namespace QSM.Web.Data;
 [JsonSerializable(typeof(ApplicationConfig))]
 public partial class ApplicationConfigContext : JsonSerializerContext
 {
-	
+
 }

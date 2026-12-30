@@ -38,7 +38,7 @@ public static class JavaCheck
 			string output = await process.StandardOutput.ReadToEndAsync();
 			string error = await process.StandardOutput.ReadToEndAsync();
 			await process.WaitForExitAsync();
-			
+
 			string[] properties = output.Split(s_newLineSeparator, StringSplitOptions.RemoveEmptyEntries);
 
 			if (!string.IsNullOrWhiteSpace(error))

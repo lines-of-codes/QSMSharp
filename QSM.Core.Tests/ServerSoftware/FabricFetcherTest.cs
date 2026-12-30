@@ -6,7 +6,8 @@ namespace QSM.Core.Tests.ServerSoftware;
 public class FabricFetcherTest : FetcherTestBase<FabricFetcher>
 {
 	[Fact]
-	public async Task FetchMinecraftVersionsAsync_OnlyStable() {
+	public async Task FetchMinecraftVersionsAsync_OnlyStable()
+	{
 		MockHttpMessageHandler mockHttp = new();
 		mockHttp.When("/v2/versions/game").Respond("application/json", @"[
 	{
@@ -74,7 +75,7 @@ public class FabricFetcherTest : FetcherTestBase<FabricFetcher>
 		""stable"": false
 	}
 ]");
-		
+
 		FabricFetcher fetcher = CreateFetcher(mockHttp);
 		Assert.Equal("https://meta.fabricmc.net/v2/versions/loader/26.1.2/0.19.1/1.1.1/server/jar", await fetcher.GetDownloadUrlAsync("26.1.2", "0.19.1"));
 	}

@@ -11,7 +11,8 @@ public class FetcherTestBase<T> where T : IHttpConsumer
 		T temp = (T)Activator.CreateInstance(typeof(T), (IHttpClientFactory?)null)!;
 
 		ServiceCollection services = new();
-		services.AddHttpClient(temp.HttpClientName, client => {
+		services.AddHttpClient(temp.HttpClientName, client =>
+		{
 			if (!string.IsNullOrEmpty(temp.HttpBaseAddress))
 			{
 				client.BaseAddress = new Uri(temp.HttpBaseAddress);

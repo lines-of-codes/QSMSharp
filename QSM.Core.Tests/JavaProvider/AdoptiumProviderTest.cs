@@ -6,9 +6,10 @@ namespace QSM.Core.Tests.JavaProvider;
 public class AdoptiumProviderTest : FetcherTestBase<AdoptiumProvider>
 {
 	[Fact]
-	public async Task GetAvailableReleasesAsync() {
+	public async Task GetAvailableReleasesAsync()
+	{
 		MockHttpMessageHandler mockHttp = new();
-		mockHttp.When("/v3/info/available_releases").Respond("application/json", 
+		mockHttp.When("/v3/info/available_releases").Respond("application/json",
 			"""
 			{
 			    "available_lts_releases": [
@@ -35,12 +36,13 @@ public class AdoptiumProviderTest : FetcherTestBase<AdoptiumProvider>
 	}
 
 	[Fact]
-	public async Task ListJreAsync() {
+	public async Task ListJreAsync()
+	{
 		MockHttpMessageHandler mockHttp = new();
 		mockHttp.When("/v3/info/release_names")
 				.WithQueryString("version", "[25,26]")
 				.Respond(
-					"application/json", 
+					"application/json",
 					"""
 					{
 					    "releases": [
@@ -60,7 +62,7 @@ public class AdoptiumProviderTest : FetcherTestBase<AdoptiumProvider>
 	{
 		string os = AdoptiumProvider.OS;
 		string arch = AdoptiumProvider.ProcessArchitecture;
-		
+
 		MockHttpMessageHandler mockHttp = new();
 		mockHttp.When($"/v3/checksum/version/jdk-25.0.2+10/{os}/{arch}/jre/hotspot/normal/eclipse")
 				.Respond("text/plain", "test_hash  OpenJDK25U.tar.gz");

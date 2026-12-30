@@ -42,9 +42,10 @@ public class VanillaFetcherTest : FetcherTestBase<VanillaFetcher>
 }");
 		return mockHttp;
 	}
-	
+
 	[Fact]
-	public async Task FetchMinecraftVersionsAsync_OnlyStable() {
+	public async Task FetchMinecraftVersionsAsync_OnlyStable()
+	{
 		VanillaFetcher fetcher = CreateFetcher(CreateMock());
 		string[] result = await fetcher.FetchAvailableMinecraftVersionsAsync();
 
@@ -77,7 +78,7 @@ public class VanillaFetcherTest : FetcherTestBase<VanillaFetcher>
 	    }
 	}
 }");
-		
+
 		VanillaFetcher fetcher = CreateFetcher(mockHttp);
 		await fetcher.FetchAvailableMinecraftVersionsAsync();
 		Assert.Equal("https://piston-data.mojang.com/v1/objects/97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51/server.jar", await fetcher.GetDownloadUrlAsync("26.1.2", ""));

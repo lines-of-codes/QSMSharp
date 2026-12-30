@@ -1,8 +1,6 @@
 ﻿using Microsoft.UI.Xaml.Data;
 using QSM.Windows.Utilities;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace QSM.Windows;
 

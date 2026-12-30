@@ -28,7 +28,7 @@ public static class Program
 				Path.Combine(ApplicationData.LogsFolderPath, "WinQSM.txt"),
 				rollingInterval: RollingInterval.Day)
 			.CreateLogger();
-		
+
 		Bootstrap.Initialize(0x00020007);
 
 		var builder = Host.CreateApplicationBuilder(args);

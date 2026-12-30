@@ -9,7 +9,6 @@ using Serilog;
 using System;
 using System.IO;
 using Visus.Cuid;
-using WinRT.QSM_WindowsVtableClasses;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -36,13 +35,14 @@ public sealed partial class ServerBackupsPage : Page
 		_metadata = ApplicationData.Configuration.Servers[_metadataIndex];
 		_backups.AddRange(ApplicationData.ServerSettings[_metadata.Guid].Backups);
 
-		foreach(var backup in _backups)
+		foreach (var backup in _backups)
 		{
 			if (backup.IsSavedOnline) continue;
 			try
 			{
 				backup.Size = new FileInfo(backup.Uri.LocalPath).Length;
-			} catch(IOException ex)
+			}
+			catch (IOException ex)
 			{
 				Log.Warning(ex, "Backup size querying failed");
 			}

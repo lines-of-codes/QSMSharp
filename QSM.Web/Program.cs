@@ -22,7 +22,7 @@ internal static class Program
 		Log.Logger = new LoggerConfiguration()
 			.WriteTo.Console()
 			.CreateBootstrapLogger();
-		
+
 		WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 		builder.Configuration.AddJsonFile("appsettings.jsonc", true, true);
@@ -36,7 +36,7 @@ internal static class Program
 			.Enrich.FromLogContext()
 			.WriteTo.Console()
 			.WriteTo.File(
-				Path.Join(ApplicationConfig.AppFolder, "logs", "log.log"), 
+				Path.Join(ApplicationConfig.AppFolder, "logs", "log.log"),
 				rollingInterval: RollingInterval.Day, rollOnFileSizeLimit: true));
 
 		// Add services to the container.
@@ -56,7 +56,7 @@ internal static class Program
 			.AddIdentityCookies();
 
 		string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
-		                          throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+								  throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 		builder.Services.AddDbContextFactory<ApplicationDbContext>(options =>
 		{
 			options.UseSqlite(connectionString);
@@ -94,7 +94,7 @@ internal static class Program
 			client.BaseAddress = new Uri(CurseForgeProvider.BaseAddress);
 			client.DefaultRequestHeaders.Add("x-api-key", builder.Configuration.GetValue<string>("QSM:CurseForgeKey"));
 		});
-		
+
 		InfoFetcher[] fetchers =
 		[
 			new FabricFetcher(null!),
@@ -151,7 +151,7 @@ internal static class Program
 		}
 
 		App.UseHttpsRedirection();
-		
+
 		App.UseAntiforgery();
 
 		App.MapStaticAssets();

@@ -17,10 +17,11 @@ public class NeoForgeFetcherTest : FetcherTestBase<NeoForgeFetcher>
 	]
 }");
 		return mockHttp;
-	}	
-	
+	}
+
 	[Fact]
-	public async Task FetchMinecraftVersionsAsync() {
+	public async Task FetchMinecraftVersionsAsync()
+	{
 		NeoForgeFetcher fetcher = CreateFetcher(CreateMock());
 		string[] result = await fetcher.FetchAvailableMinecraftVersionsAsync();
 

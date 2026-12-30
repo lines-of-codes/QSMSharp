@@ -7,7 +7,7 @@ namespace QSM.Core.JavaProvider;
 public static partial class JavaSearch
 {
 	[SupportedOSPlatform("windows")]
-	private static IEnumerable<string> FindJavaFromRegistryKey(string keyName, string keyJavaDir, string subkeySuffix = "")
+	private static HashSet<string> FindJavaFromRegistryKey(string keyName, string keyJavaDir, string subkeySuffix = "")
 	{
 		RegistryKey[] baseRegistries = [Registry.CurrentUser, Registry.LocalMachine];
 		HashSet<string> candidates = [];
@@ -31,33 +31,36 @@ public static partial class JavaSearch
 	[SupportedOSPlatform("windows")]
 	private static HashSet<string> FindJavaPathsWindows()
 	{
-		HashSet<string> javaCandidates =
+		const string JavaHome = "JavaHome";
+		const string HotspotMSI = @"\hotspot\MSI";
+
+		return
 		[
 			// Oracle
-			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\Java Runtime Environment", "JavaHome"),
-			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\Java Development Kit", "JavaHome"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\Java Runtime Environment", JavaHome),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\Java Development Kit", JavaHome),
 
 			// Oracle for Java 9 and newer
-			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\JRE", "JavaHome"),
-			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\JDK", "JavaHome"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\JRE", JavaHome),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\JavaSoft\JDK", JavaHome),
 
 			// AdoptOpenJDK
-			.. FindJavaFromRegistryKey(@"SOFTWARE\AdoptOpenJDK\JRE", "Path", @"\hotspot\MSI"),
-			.. FindJavaFromRegistryKey(@"SOFTWARE\AdoptOpenJDK\JDK", "Path", @"\hotspot\MSI"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\AdoptOpenJDK\JRE", "Path", HotspotMSI),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\AdoptOpenJDK\JDK", "Path", HotspotMSI),
 
 			// Eclipse Foundation
-			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Foundation\JDK", "Path", @"\hotspot\MSI"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Foundation\JDK", "Path", HotspotMSI),
 
 			// Eclipse Adoptium
-			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Adoptium\JRE", "Path", @"\hotspot\MSI"),
-			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Adoptium\JDK", "Path", @"\hotspot\MSI"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Adoptium\JRE", "Path", HotspotMSI),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\Eclipse Adoptium\JDK", "Path", HotspotMSI),
 
 			// IBM Semeru
 			.. FindJavaFromRegistryKey(@"SOFTWARE\Semeru\JRE", "Path", @"\openj9\MSI"),
 			.. FindJavaFromRegistryKey(@"SOFTWARE\Semeru\JDK", "Path", @"\openj9\MSI"),
 
 			// Microsoft
-			.. FindJavaFromRegistryKey(@"SOFTWARE\Microsoft\JDK", "Path", @"\hotspot\MSI"),
+			.. FindJavaFromRegistryKey(@"SOFTWARE\Microsoft\JDK", "Path", HotspotMSI),
 
 			// Azul Zulu
 			.. FindJavaFromRegistryKey(@"SOFTWARE\Azul Systems\Zulu", "InstallationPath"),
@@ -65,7 +68,5 @@ public static partial class JavaSearch
 			// BellSoft Liberica
 			.. FindJavaFromRegistryKey(@"SOFTWARE\BellSoft\Liberica", "InstallationPath"),
 		];
-
-		return javaCandidates;
 	}
 }

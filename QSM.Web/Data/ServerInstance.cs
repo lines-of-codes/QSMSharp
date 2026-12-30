@@ -23,7 +23,7 @@ public class ServerInstance
 	[MaxLength(4096)] public string? ServerPath { get; set; }
 
 	public ServerSoftwares Software { get; set; }
-	
+
 	public string PropertiesPath => Path.Join(ServerPath, "server.properties");
 
 	public string ConfigPath => Path.Join(ServerPath, "config.qsm.json");
@@ -56,7 +56,7 @@ public class ServerInstance
 		}
 
 		if (MinecraftVersion == null) return sb.ToString();
-        
+
 		sb.Append(string.IsNullOrEmpty(ServerVersion) ? " (" : " for ");
 
 		sb.Append("Minecraft ");

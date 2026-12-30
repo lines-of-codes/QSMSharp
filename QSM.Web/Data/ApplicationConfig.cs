@@ -9,11 +9,11 @@ public class ApplicationConfig
 
 	public static string AppFolder { get; private set; } = GetDefaultAppDataFolder();
 	public static string DownloadsFolder => Path.Join(AppFolder, "downloads");
-	
+
 	public List<string> JavaInstalls { get; set; } = [];
 	public string? DefaultJavaInstall { get; set; }
 	public int ConcurrentDownloads { get; set; } = 5;
-	
+
 	private static string GetDefaultAppDataFolder()
 	{
 		if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -27,7 +27,7 @@ public class ApplicationConfig
 
 		return RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "./" : string.Empty;
 	}
-	
+
 	public static string BackupSystemPath()
 	{
 		string installPath = Path.Join(GetDefaultAppDataFolder(), "qbs/qbsgo");
@@ -36,7 +36,7 @@ public class ApplicationConfig
 		{
 			installPath += ".exe";
 		}
-		
+
 		return installPath;
 	}
 
@@ -45,7 +45,7 @@ public class ApplicationConfig
 		var path = Path.Combine(GetDefaultAppDataFolder(), "config.json");
 
 		if (!File.Exists(path)) return null;
-		
+
 		using var stream = File.OpenRead(path);
 		return (ApplicationConfig?)JsonSerializer.Deserialize(stream, typeof(ApplicationConfig), ApplicationConfigContext.Default);
 	}

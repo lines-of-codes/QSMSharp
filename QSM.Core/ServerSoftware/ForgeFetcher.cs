@@ -67,8 +67,8 @@ public partial class ForgeFetcher(IHttpClientFactory factory) : InfoFetcher
 
 		string prefix = minecraftVersion + "-";
 		IEnumerable<string> versions = (from version in _availableVersionsCache
-								 where version.StartsWith(prefix)
-								 select version[prefix.Length..]).Reverse();
+										where version.StartsWith(prefix)
+										select version[prefix.Length..]).Reverse();
 
 		BuildInfoCache[minecraftVersion] = [.. versions];
 

@@ -42,16 +42,17 @@ public static partial class JavaSearch
 				string name = Path.GetFileName(dir);
 				return name == "java" || name.StartsWith("java-");
 			}
-			
+
 			ScanJavaDir("/usr/lib64", GentooFilter);
 			ScanJavaDir("/usr/lib", GentooFilter);
 			ScanJavaDir("/opt", GentooFilter);
 			ScanJavaDir("/usr/lib", AoscFilter);
-			
+
 			ScanJavaDir("/opt/jdk");
 			ScanJavaDir("/opt/jdks");
 			ScanJavaDir("/opt/ibm");
-		} else if (RuntimeInformation.IsOSPlatform(OSPlatform.FreeBSD))
+		}
+		else if (RuntimeInformation.IsOSPlatform(OSPlatform.FreeBSD))
 		{
 			ScanJavaDir("/usr/local");
 		}

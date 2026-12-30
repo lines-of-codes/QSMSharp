@@ -70,7 +70,8 @@ public partial class NeoForgeFetcher(IHttpClientFactory factory) : InfoFetcher
 
 		string majorMinorVersion = minecraftVersion;
 
-		if (minecraftVersion.StartsWith("1.")) {
+		if (minecraftVersion.StartsWith("1."))
+		{
 			majorMinorVersion = minecraftVersion[2..] + ".";
 		}
 

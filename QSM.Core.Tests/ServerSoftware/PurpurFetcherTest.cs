@@ -27,14 +27,14 @@ public class PurpurFetcherTest : FetcherTestBase<PurpurFetcher>
 				  ]
 				}
 				""");
-		
+
 		PurpurFetcher fetcher = CreateFetcher(mockHttp);
 		string[] versions = await fetcher.FetchAvailableMinecraftVersionsAsync();
-		
+
 		Assert.Equal(["1.20.6", "1.20.4", "1.20.2", "1.20.1", "1.20"], versions);
 		mockHttp.VerifyNoOutstandingExpectation();
 	}
-	
+
 	[Fact]
 	public async Task NewestBuildsFirst()
 	{
